@@ -142,7 +142,7 @@
 
   // Parcelados no cartão (viram "Dívidas")
   // parcelas que já venceram ficam marcadas como pagas
-  function parcPagas(deOff, d, total) { var p = {}, pd = {}; for (var i = 1; i <= total; i++) { var dt = dia(deOff + i - 1, d); if (jaPassou(dt)) { p[String(i)] = true; pd[String(i)] = dt; } } return { pagosParcelas: p, pagosParcelasData: pd }; }
+  function parcPagas(deOff, d, total) { var p = {}, pd = {}; for (var i = 1; i <= total; i++) { var dt = dia(deOff + i - 1, d); if (jaPassou(dt)) { p[String(i - 1)] = true; pd[String(i - 1)] = dt; } } return { pagosParcelas: p, pagosParcelasData: pd }; }
   despesa(Object.assign({ descricao: 'Notebook', valor: 4200, parcelas: 10, data: dia(-3, 16), categoria: 'Compras', formaPagamento: 'credito', contaBancariaId: 'nu', cartaoId: 'nucard' }, parcPagas(-3, 16, 10)));
   despesa(Object.assign({ descricao: 'Passagem de avião (férias)', valor: 1380, parcelas: 6, data: dia(-1, 9), categoria: 'Lazer', formaPagamento: 'credito', contaBancariaId: 'nu', cartaoId: 'nucard' }, parcPagas(-1, 9, 6)));
 
