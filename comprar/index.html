@@ -25,6 +25,33 @@ fbq('init','1744068180356884');fbq('track','PageView');fbq('track','ViewContent'
 
 <link rel="stylesheet" href="../assets/css/escola.css">
 <link rel="stylesheet" href="../assets/css/dashboard.css">
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zncdingioo");
+</script>
+<!-- /Microsoft Clarity -->
+
+<style>
+/* segurança logo no topo */
+.hero .seg-topo{margin-top:16px;font-size:14.5px;font-weight:600;color:var(--muted)}
+/* valor cobrado visível antes do checkout */
+.price .cobra{margin-top:12px;font-size:14px;line-height:1.4;font-weight:600;color:var(--accent-2);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:10px;padding:10px 12px}
+/* barra fixa de compra no celular */
+.barra-compra{display:none}
+@media (max-width:760px){
+  .barra-compra{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:12px;right:12px;bottom:12px;z-index:45;padding:10px 10px 10px 18px;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 14px 34px -12px rgba(26,11,26,.35);transform:translateY(140%);opacity:0;transition:transform .35s ease,opacity .35s ease;pointer-events:none}
+  .barra-compra.on{transform:none;opacity:1;pointer-events:auto}
+  .barra-compra .pr{font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--txt);white-space:nowrap}
+  .barra-compra .pr small{font-size:12px;font-weight:600;color:var(--muted)}
+  .barra-compra .btn{padding:12px 20px;font-size:15px;white-space:nowrap}
+  body.com-barra .wa{bottom:86px;transition:bottom .35s ease}
+}
+@media (prefers-reduced-motion:reduce){.barra-compra{transition:none}}
+</style>
 </head>
 <body data-curso="Dashboard Financeiro">
 
@@ -55,10 +82,11 @@ fbq('init','1744068180356884');fbq('track','PageView');fbq('track','ViewContent'
       <a class="btn" href="#comprar">Quero meu Dashboard <span class="arr">→</span></a>
       <a class="btn ghost" href="#como-funciona">Ver como funciona</a>
     </div>
+    <p class="seg-topo rv">🔒 Não pede senha nem acesso ao seu banco</p>
 
     <div class="stage-hero" id="palco">
       <div class="halo"></div>
-      <div class="voa v1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 15h2"/></svg></span><span><small>Saldo em conta agora</small><b data-conta="6336.48">R$ 0,00</b></span></div>
+      <div class="voa v1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 15h2"/></svg></span><span><small>Saldo em conta agora</small><b data-conta="6336.48">R$ 6.336,48</b></span></div>
       <div class="voa v2"><span class="ic ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><small>Fatura importada</small><b>32 lançamentos</b></span></div>
       <div class="voa v3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><small>Lançamento futuro</small><b>Parcela 2/6 · dia 10</b></span></div>
       <div class="voa v4"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span><small>Meta do mês</small><b>100% batida</b><div class="meta"><i></i></div></span></div>
@@ -103,8 +131,8 @@ fbq('init','1744068180356884');fbq('track','PageView');fbq('track','ViewContent'
         <span class="cronometro" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M10 2h4"/><path class="pt" d="M12 13V8.5"/></svg><span id="seg">0</span>s</span>
         <div class="topo"><span class="dlogo"><i>$</i>Meu Dashboard</span><span class="mes">Outubro · 2026</span></div>
         <div class="tiles" id="tiles">
-          <div class="tile saldo"><div class="k">Disponível agora</div><div class="v" data-conta="6336.48">R$ 0,00</div><div class="d">Saldo em conta</div></div>
-          <div class="tile"><div class="k">Gasto no mês</div><div class="v" data-conta="705">R$ 0,00</div><div class="d">Todas as despesas</div></div>
+          <div class="tile saldo"><div class="k">Disponível agora</div><div class="v" data-conta="6336.48">R$ 6.336,48</div><div class="d">Saldo em conta</div></div>
+          <div class="tile"><div class="k">Gasto no mês</div><div class="v" data-conta="705">R$ 705,00</div><div class="d">Todas as despesas</div></div>
           <div class="tile"><div class="k">Contas do mês</div><div class="conta"><span>Aluguel</span><span class="selo-pago">Pago</span></div><div class="conta"><span>Internet</span><span class="selo-pago">Pago</span></div><div class="conta"><span>Cartão</span><span class="selo-pago pend">Dia 15</span></div></div>
           <div class="tile"><div class="k">Para onde foi</div><div class="rosca"><span class="dn"></span><ul><li style="--c:var(--accent)">Casa</li><li style="--c:var(--pop)">Mercado</li><li style="--c:var(--laranja)">Lazer</li></ul></div></div>
         </div>
@@ -219,7 +247,7 @@ fbq('init','1744068180356884');fbq('track','PageView');fbq('track','ViewContent'
       <div class="cards">
         <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></div><div><h3>Extrato bancário</h3><p>Suba o extrato e o Dashboard organiza tudo por categoria. Você só confere e confirma.</p></div></div>
         <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></div><div><h3>Fatura do cartão</h3><p>A fatura fechou? Importe e cada compra é categorizada, parcelas incluídas.</p></div></div>
-        <div class="seg-banco rv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Você mesma importa o arquivo. Nunca pedimos login, senha ou acesso ao seu banco.</div>
+        <div class="seg-banco rv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>É você quem importa o arquivo. Nunca pedimos login, senha ou acesso ao seu banco.</div>
       </div>
       <div class="revisar rv" id="revisar">
         <div class="tt"><b>Revisar lançamentos</b><small>fatura-outubro.pdf</small></div>
@@ -334,9 +362,9 @@ fbq('init','1744068180356884');fbq('track','PageView');fbq('track','ViewContent'
         <span class="lbl">Plano anual</span>
         <p class="de">de <s>R$29,90/mês</s></p>
         <p class="val"><small>R$</small>7,90<span class="mes">/mês</span></p>
-        <p class="unico">pagamento único de <b>R$76,35</b> por 12 meses de acesso</p>
         <span class="eco">✓ Você economiza R$282,45 no ano</span>
         <a class="btn" href="https://pay.kiwify.com.br/xdxSBKU">Quero meu Dashboard por R$7,90/mês</a>
+        <p class="cobra"><b>R$76,35</b> por 12 meses de acesso, à vista ou parcelado no cartão</p>
         <div class="secure"><span>🔒 Compra segura</span><span>Acesso imediato</span><span>7 dias de garantia</span></div>
       </div>
     </div>
@@ -374,7 +402,7 @@ fbq('init','1744068180356884');fbq('track','PageView');fbq('track','ViewContent'
     <div class="list">
       <details class="rv"><summary>O Dashboard funciona para qualquer pessoa?</summary><p>Sim. Funciona para quem já tenta se organizar e quer parar de sofrer com planilha, e para quem nunca conseguiu manter nenhum controle. A interface é visual e não exige conhecimento técnico.</p></details>
       <details class="rv"><summary>Não tenho nenhum conhecimento prévio. Consigo usar?</summary><p>Sim, o Dashboard foi feito para ser simples desde o primeiro acesso. Se quiser aprender ainda mais rápido, as aulas completas em vídeo estão disponíveis como adicional no checkout.</p></details>
-      <details class="rv"><summary>O Dashboard se conecta com a minha conta do banco?</summary><p>Não. Por segurança, nunca pedimos login, senha ou acesso à sua conta bancária. Você mesma importa o extrato ou a fatura, em poucos cliques.</p></details>
+      <details class="rv"><summary>O Dashboard se conecta com a minha conta do banco?</summary><p>Não. Por segurança, nunca pedimos login, senha ou acesso à sua conta bancária. É você quem importa o extrato ou a fatura, em poucos cliques.</p></details>
       <details class="rv"><summary>Como funciona o plano anual?</summary><p>Você faz um pagamento único de R$76,35 e tem 12 meses de acesso ao Dashboard completo, com todas as funções novas do ano. Sai por menos de R$7,90 por mês, mais de 70% abaixo do plano mensal de R$29,90.</p></details>
       <details class="rv"><summary>Existe plano mensal?</summary><p>Sim, por R$29,90 por mês, sem fidelidade e sem multa: você pode cancelar quando quiser. O acesso é o mesmo do plano anual.</p></details>
       <details class="rv"><summary>Como recebo meu acesso?</summary><p>Assim que o pagamento é aprovado, você recebe o acesso por e-mail em poucos minutos, com o passo a passo para começar.</p></details>
@@ -404,6 +432,26 @@ fbq('init','1744068180356884');fbq('track','PageView');fbq('track','ViewContent'
   <svg width="28" height="28" viewBox="0 0 20 20" fill="#fff"><path d="M17.085 2.91A9.9 9.9 0 0 0 10.04 0C4.553 0 .08 4.45.08 9.91c0 1.75.463 3.45 1.327 4.95L0 20l5.276-1.38a9.97 9.97 0 0 0 4.764 1.21C15.528 19.83 20 15.38 20 9.92c0-2.65-1.035-5.14-2.915-7.01zM10.04 18.15a8.3 8.3 0 0 1-4.221-1.15l-.301-.18-3.136.82.834-3.04-.201-.31a8.2 8.2 0 0 1-1.266-4.38c0-4.54 3.718-8.24 8.281-8.24 2.211 0 4.292.86 5.849 2.420a8.15 8.15 0 0 1 2.423 5.83c.02 4.54-3.699 8.23-8.262 8.23zm4.543-6.16c-.251-.12-1.477-.72-1.699-.81-.231-.08-.392-.12-.562.12-.171.25-.644.81-.784.97-.141.17-.292.19-.543.06-.251-.12-1.055-.39-2-1.230-.744-.66-1.236-1.470-1.387-1.720-.141-.25-.02-.38.111-.51.11-.11.251-.29.371-.43.121-.14.171-.25.252-.41.08-.17.04-.31-.02-.43-.061-.12-.563-1.34-.764-1.840-.201-.48-.412-.42-.563-.43h-.482c-.171 0-.433.06-.664.31-.221.25-.864.85-.864 2.070s.894 2.4 1.015 2.56c.121.17 1.759 2.67 4.251 3.74.593.26 1.056.41 1.417.52.593.19 1.136.16 1.568.1.483-.07 1.478-.6 1.679-1.180.211-.58.211-1.070.14-1.180-.07-.11-.221-.16-.472-.28z"/></svg>
 </a>
 
+<div class="barra-compra" id="barra-compra" aria-hidden="true">
+  <span class="pr">R$7,90<small>/mês</small></span>
+  <a class="btn" href="https://pay.kiwify.com.br/xdxSBKU" tabindex="-1">Quero o meu</a>
+</div>
+<script>
+/* barra fixa: aparece depois da primeira tela e some quando outro botão de compra está visível */
+(function(){
+  var barra=document.getElementById('barra-compra'),topo=document.getElementById('topo');
+  if(!barra||!topo||!('IntersectionObserver' in window))return;
+  var link=barra.querySelector('a'),passouTopo=false,outros=0;
+  var atualiza=function(){
+    var on=passouTopo&&outros===0;
+    barra.classList.toggle('on',on);barra.setAttribute('aria-hidden',on?'false':'true');
+    link.tabIndex=on?0:-1;document.body.classList.toggle('com-barra',on);
+  };
+  new IntersectionObserver(function(e){passouTopo=!e[0].isIntersecting;atualiza()}).observe(topo);
+  var vis=new IntersectionObserver(function(es){es.forEach(function(e){outros+=e.isIntersecting?1:(e.target._v?-1:0);e.target._v=e.isIntersecting});outros=Math.max(outros,0);atualiza()});
+  document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function(a){if(!barra.contains(a))vis.observe(a)});
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="../assets/js/escola.js"></script>
 <script src="../assets/js/dashboard.js"></script>

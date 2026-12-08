@@ -41,6 +41,9 @@
   function mesK(off) { var dt = new Date(Y, M + off, 1); return dt.getFullYear() + '-' + pad(dt.getMonth() + 1); }
   var hojeISO = Y + '-' + pad(M + 1) + '-' + pad(hoje.getDate());
   function jaPassou(iso) { return iso <= hojeISO; }
+  // A demo precisa abrir "cheia" em qualquer dia do mês: no mês atual, os lançamentos que seriam
+  // do mês inteiro são espalhados entre o dia 1 e hoje (ex.: dia 7 -> dias 1 a 7).
+  function diaJa(d) { return dia(0, Math.max(1, Math.ceil(d * hoje.getDate() / 31))); }
 
   var P = 'users/demo/data/account_demo';
   var db = {
@@ -80,12 +83,14 @@
   function entrada(x) { x.id = x.id || ('e' + (++n)); db[P + '/entradas/' + x.id] = base(x); }
   function despesa(x) { x.id = x.id || ('d' + (++n)); db[P + '/despesas/' + x.id] = base(Object.assign({ tipo: x.formaPagamento === 'credito' ? 'credito' : 'debito' }, x)); }
   // fixa: marcada como paga nos meses que já passaram
-  function pagosFixa(d, deOff) { var p = {}, pd = {}; for (var o = deOff; o <= 0; o++) { var dt = dia(o, d); if (jaPassou(dt)) { p[mesK(o)] = true; pd[mesK(o)] = dt; } } return { pagos: p, pagosData: pd }; }
+  // adiantar: no mês atual, já fica paga/recebida mesmo antes do vencimento (paga hoje)
+  function pagosFixa(d, deOff, adiantar) { var p = {}, pd = {}; for (var o = deOff; o <= 0; o++) { var dt = dia(o, d); if (jaPassou(dt)) { p[mesK(o)] = true; pd[mesK(o)] = dt; } else if (o === 0 && adiantar) { p[mesK(o)] = true; pd[mesK(o)] = hojeISO; } } return { pagos: p, pagosData: pd }; }
   function avulsa(x) { if (jaPassou(x.data)) { x.pago = true; x.dataPagamento = x.data; } return x; }
 
   // Entradas
-  var sal = pagosFixa(5, -11);
-  entrada({ id: 'sal', descricao: 'Salário', valor: 4500, data: dia(-11, 5), categoria: 'Salário', fixa: true, diaVencimento: 5, contaBancariaId: 'itau', formaPagamento: 'pix', pagos: sal.pagos, pagosData: sal.pagosData });
+  var SALARIO = 4800;
+  var sal = pagosFixa(5, -11, true);
+  entrada({ id: 'sal', descricao: 'Salário', valor: SALARIO, data: dia(-11, 5), categoria: 'Salário', fixa: true, diaVencimento: 5, contaBancariaId: 'itau', formaPagamento: 'pix', pagos: sal.pagos, pagosData: sal.pagosData });
   [[-11, 'Logo para cafeteria', 800], [-10, 'Social media (cliente fixo)', 900], [-9, 'Social media (cliente fixo)', 900], [-8, 'Cardápio de restaurante', 450],
    [-7, 'Social media (cliente fixo)', 900], [-6, 'Social media (cliente fixo)', 900], [-5, 'Social media (cliente fixo)', 900], [-4, 'Ensaio de casamento', 1500]].forEach(function (f) {
     entrada(avulsa({ descricao: f[1], valor: f[2], data: dia(f[0], 15), categoria: f[1].indexOf('Décimo') === 0 ? 'Outros' : 'Freela', contaBancariaId: 'nu', formaPagamento: 'pix' }));
@@ -95,14 +100,14 @@
   entrada(avulsa({ descricao: 'Venda de roupas no brechó', valor: 260, data: dia(-2, 22), categoria: 'Outros', contaBancariaId: 'nu', formaPagamento: 'pix' }));
   entrada(avulsa({ descricao: 'Social media (cliente fixo)', valor: 900, data: dia(-1, 12), categoria: 'Freela', contaBancariaId: 'nu', formaPagamento: 'pix' }));
   entrada(avulsa({ descricao: 'Rendimento da reserva', valor: 74.3, data: dia(-1, 28), categoria: 'Rendimentos', contaBancariaId: 'nu', formaPagamento: 'pix' }));
-  entrada(avulsa({ descricao: 'Social media (cliente fixo)', valor: 900, data: dia(0, 12), categoria: 'Freela', contaBancariaId: 'nu', formaPagamento: 'pix' }));
+  entrada(avulsa({ descricao: 'Social media (cliente fixo)', valor: 900, data: diaJa(12), categoria: 'Freela', contaBancariaId: 'nu', formaPagamento: 'pix' }));
   entrada(avulsa({ descricao: 'Ensaio fotográfico', valor: 650, data: dia(0, 26), categoria: 'Freela', contaBancariaId: 'nu', formaPagamento: 'pix' }));
 
   // Despesas fixas (conta)
   [['Aluguel', 1750, 10, 'Moradia', 'itau'], ['Condomínio', 420, 10, 'Moradia', 'itau'], ['Luz', 168.4, 15, 'Contas', 'itau'],
    ['Internet', 119.9, 20, 'Contas', 'itau'], ['Plano de celular', 59.9, 18, 'Contas', 'nu'], ['Academia', 109.9, 5, 'Saúde', 'nu'],
    ['Curso de inglês', 289, 8, 'Educação', 'nu'], ['Diarista', 240, 30, 'Moradia', 'itau']].forEach(function (f) {
-    var p = pagosFixa(f[2], -11);
+    var p = pagosFixa(f[2], -11, f[0] !== 'Internet' && f[0] !== 'Diarista'); // quase todas já pagas; 2 ficam "a pagar"
     despesa({ descricao: f[0], valor: f[1], data: dia(-11, f[2]), categoria: f[3], fixa: true, diaVencimento: f[2], contaBancariaId: f[4], formaPagamento: 'pix', pagos: p.pagos, pagosData: p.pagosData });
   });
 
@@ -132,8 +137,7 @@
     var lista = mesDoDia[(off + 12) % 4], fator = 0.88 + ((off * 7 + 24) % 5) * 0.06;
     lista.forEach(function (g0) {
       var g = g0.slice(); if (g[3] !== 'Saúde') g[2] = Math.round(g[2] * fator * 10) / 10;
-      var dt = dia(off, g[0]);
-      if (off === 0 && !jaPassou(dt) && g[4] !== 'credito') return; // não inventa gasto futuro no débito
+      var dt = off === 0 ? diaJa(g[0]) : dia(off, g[0]); // mês atual: só gastos que já aconteceram
       var x = { descricao: g[1], valor: g[2], data: dt, categoria: g[3], formaPagamento: g[4], contaBancariaId: g[4] === 'debito' ? 'itau' : 'nu' };
       if (g[4] === 'credito') x.cartaoId = 'nucard'; else avulsa(x);
       despesa(x);
@@ -151,8 +155,17 @@
   var reserva = aportes(600, 6, -3, 0); reserva.unshift({ id: 'ap' + (++n), data: dia(-4, 1), valor: 4500, inicial: true });
   db[P + '/investimentos/inv1'] = { id: 'inv1', nome: 'Reserva de emergência', emoji: '🏦', valorAlvo: 15000, contaBancariaId: 'nu', aportes: reserva };
   db[P + '/investimentos/inv2'] = { id: 'inv2', nome: 'Tesouro Selic', emoji: '🏦', valorAlvo: null, contaBancariaId: 'itau', aportes: aportes(200, 8, -3, 0) };
-  db[P + '/metas/m1'] = { id: 'm1', nome: 'Viagem para o Nordeste', emoji: '', valor: 6000, prazo: dia(7, 30), aportes: [{ id: 'ap' + (++n), data: dia(-3, 1), valor: 1500, inicial: true }].concat(aportes(350, 20, -2, 0)) };
+  db[P + '/metas/m1'] = { id: 'm1', nome: 'Viagem para o Nordeste', emoji: '', valor: 6000, prazo: dia(7, 30), aportes: [{ id: 'ap' + (++n), data: dia(-3, 1), valor: 2550, inicial: true }].concat(aportes(350, 5, -2, 0)) };
   db[P + '/metas/m2'] = { id: 'm2', nome: 'Trocar de celular', emoji: '', valor: 3500, prazo: dia(4, 30), aportes: [{ id: 'ap' + (++n), data: dia(-2, 1), valor: 800, inicial: true }] };
+
+  // Faturas do cartão pagas no vencimento (dia 10 do mês seguinte). A que vence neste mês já
+  // aparece paga (adiantada hoje); só a fatura do mês atual fica em aberto.
+  var faturas = {};
+  for (var fo = -11; fo <= -1; fo++) {
+    var venc = dia(fo + 1, 10);
+    faturas[mesK(fo) + '::nu::nucard'] = jaPassou(venc) ? venc : hojeISO;
+  }
+  db[P].faturaPagamento = faturas;
 
   // ---- 3) nuvem de mentira (só leitura) ----
   window.__demoDB = db;
@@ -193,6 +206,25 @@
 })();
 
 </script>
+<!-- Microsoft Clarity (mesmo código da /comprar) -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zncdingioo");
+</script>
+<!-- /Microsoft Clarity -->
+<!-- Meta Pixel: só quando a demo é aberta direto em /demo/. Dentro da janelinha da /teste-gratis,
+     a página de vendas já tem o pixel e a demo usa o dela (não conta a visita duas vezes). -->
+<script>
+if (window.self === window.top) {
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1744068180356884');fbq('track','PageView');
+}
+</script>
+<!-- /Meta Pixel -->
+
 <meta charset="UTF-8" />
 <meta name="app-version" content="38" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11090,6 +11122,26 @@ window.__appPronto = true;
       lembrou = true;
       setTimeout(function () { if (!convite.classList.contains('aberto')) abrirConvite('lembrete'); }, 2500);
     }
+  }, true);
+})();
+
+// ===== Botões de compra da demonstração: levam as UTMs para a Kiwify e avisam o pixel =====
+// Vale para todos os botões, inclusive os que aparecem depois (convite, faixa).
+(function () {
+  var p = new URLSearchParams(location.search);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="pay.kiwify.com.br"]');
+    if (!a) return;
+    try {
+      var u = new URL(a.href);
+      p.forEach(function (v, k) { if (/^(utm_|src|sck|fbclid)/.test(k) && !u.searchParams.has(k)) u.searchParams.set(k, v); });
+      a.href = u.toString();
+    } catch (err) {}
+    try {
+      // na janelinha da /teste-gratis usa o pixel da página de vendas (mesmo site)
+      var f = (window.top && window.top.fbq) || window.fbq;
+      if (f) f('track', 'InitiateCheckout', { content_name: 'Dashboard Financeiro' });
+    } catch (err) {}
   }, true);
 })();
 
